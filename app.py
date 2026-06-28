@@ -18,12 +18,17 @@ from icons import (ICON_TRUCK, ICON_REFRESH, ICON_LOCK, ICON_DIAMOND, ICON_PACKA
                     ICON_HOME, ICON_CHECK_C)
 
 st.set_page_config(
-    page_title="MODO DE LUJO ",
-    page_icon="logo.png",
+    page_title="MODO DE LUJO — Tienda de Moda Premium",
+    page_icon="M",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
-init_database()
+@st.cache_resource(show_spinner=False)
+def _init_db_once():
+    init_database()
+    return True
+
+_init_db_once()
 st.markdown(get_styles(), unsafe_allow_html=True)
 
 if 'session_id' not in st.session_state:

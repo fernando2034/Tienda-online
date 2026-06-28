@@ -215,25 +215,6 @@ def render_stars(rating):
     full = int(rating)
     return "★" * full + "☆" * (5 - full)
 
-def render_color_swatches(colors_str, key):
-    colors = [c.strip() for c in colors_str.split(',')]
-    selected = st.session_state.get(f'color_{key}', colors[0])
-    cols = st.columns(min(len(colors), 8))
-    for i, color in enumerate(colors):
-        hex_color = COLOR_MAP.get(color, "#aaaaaa")
-        with cols[i % 8]:
-            label = "●" if color == selected else "○"
-            st.markdown(f"""
-            <div title="{color}" style="
-                width:28px;height:28px;border-radius:50%;
-                background:{hex_color};
-                border: 2px solid {'#c9a96e' if color == selected else '#ddd'};
-                margin:2px;cursor:pointer;
-                box-shadow: {'0 0 0 2px #c9a96e' if color == selected else 'none'};
-            "></div>
-            """, unsafe_allow_html=True)
-    return selected
-
 def badge(text, style="gold"):
     styles = {
         "gold": "background:#c9a96e;color:#0a0a0a",

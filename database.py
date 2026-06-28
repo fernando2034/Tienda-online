@@ -2,6 +2,9 @@ import sqlite3
 import os
 from datetime import datetime
 
+# Ruta absoluta basada en la ubicación del archivo: evita errores de
+# "no encuentra la base de datos" cuando Streamlit Cloud ejecuta la app
+# desde un directorio de trabajo distinto.
 DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fashion_store.db")
 
 def get_connection():
@@ -16,7 +19,7 @@ def init_database():
     c.executescript("""
         CREATE TABLE IF NOT EXISTS products (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            name TEXT NOT NULL,
+            name TEXT NOT NULL UNIQUE,
             description TEXT,
             price REAL NOT NULL,
             original_price REAL,
@@ -176,7 +179,7 @@ def seed_products(c):
     ]
 
     c.executemany("""
-        INSERT INTO products (name, description, price, original_price, category, subcategory, brand, sizes, colors, images, stock, rating, reviews, tags, featured, new_arrival, on_sale)
+        INSERT OR IGNORE INTO products (name, description, price, original_price, category, subcategory, brand, sizes, colors, images, stock, rating, reviews, tags, featured, new_arrival, on_sale)
         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
     """, products)
 
@@ -188,7 +191,7 @@ def seed_discounts(c):
         ("VIP30", "percentage", 30, 5000, 50, None, 1),
     ]
     c.executemany("""
-        INSERT INTO discount_codes (code, discount_type, discount_value, min_order, uses_left, expires_at, active)
+        INSERT OR IGNORE INTO discount_codes (code, discount_type, discount_value, min_order, uses_left, expires_at, active)
         VALUES (?,?,?,?,?,?,?)
     """, discounts)
 
